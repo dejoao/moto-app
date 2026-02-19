@@ -1,0 +1,303 @@
+:root {
+    --bg-color: #121212;
+    --surface-color: #1E1E1E;
+    --primary-color: #00E676;
+    /* Green Accent */
+    --secondary-color: #FF9100;
+    /* Orange Accent */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B0B0B0;
+    --danger-color: #FF5252;
+    --input-bg: #2C2C2C;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    margin: 0 0 10px 0;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Maintenance Grid */
+.maintenance-item {
+    background: var(--surface-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.maintenance-item h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.maintenance-item .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-next,
+.btn-finish {
+    background-color: var(--primary-color);
+    color: #000;
+}
+
+.btn-back {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.actions {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+}
+
+.actions button {
+    width: 100%;
+}
+
+/* Steps Visibility */
+.hidden {
+    display: none !important;
+}
+
+.step {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dashboard */
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-icon {
+    width: auto;
+    background: none;
+    font-size: 1.5rem;
+    padding: 5px;
+}
+
+.kpi-card {
+    background-color: var(--surface-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kpi-card .label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.kpi-card .value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.main-kpi .value {
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+}
+
+.targets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.targets-grid .kpi-card:last-child {
+    grid-column: span 2;
+}
+
+.target .value.success {
+    color: var(--primary-color);
+}
+
+/* Simulator */
+.simulator-card {
+    background-color: var(--surface-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+}
+
+.sim-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sim-input span {
+    font-weight: bold;
+}
+
+.sim-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+.sim-row:last-child {
+    border-bottom: none;
+}
+
+.sim-row.price strong {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* Chart */
+.chart-container {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}/* Additions for better maintenance UI */
+.subtitle-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 0 4px;
+}
+
+.help-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-style: italic;
+}
+.single-input input {
+    width: 100%;
+    text-align: center;
+}
+.value.warning {
+    color: #ff9100;
+}
+/* Ensure grid wraps nicely */
+.targets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+/* Make chart height defined */
+.chart-container {
+    height: 250px;
+}
+.span-2 {
+    grid-column: span 2;
+}
+
+.kpi-card.span-2 .value {
+    font-size: 2.2rem;
+}

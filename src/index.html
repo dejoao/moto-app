@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Motoboy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Onboarding Section -->
+        <section id="onboarding" class="screen active">
+            <header>
+                <h1>Configuração Inicial</h1>
+                <p>Vamos calcular seus custos reais.</p>
+            </header>
+
+            <form id="setupForm">
+                <!-- Step 1: Propriedade -->
+                <div class="step" data-step="1">
+                    <h2>1. Sua Moto</h2>
+                    <div class="form-group">
+                        <label>Tipo de Posse</label>
+                        <select id="motoType" onchange="toggleMotoCost()">
+                            <option value="propria">Própria (Quitada)</option>
+                            <option value="financiada">Financiada</option>
+                            <option value="alugada">Alugada</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="motoCostGroup">
+                        <label>Valor da Parcela/Aluguel (Mês)</label>
+                        <input type="number" id="motoMensalCost" placeholder="R$ 0,00">
+                    </div>
+                    <div class="form-group" id="annualCostGroup">
+                        <label>Seguro + IPVA (Anual)</label>
+                        <input type="number" id="annualCost" placeholder="R$ 0,00">
+                    </div>
+                    <button type="button" class="btn-next" onclick="nextStep(2)">Próximo</button>
+                </div>
+
+                <!-- Step 2: Rotina & Metas -->
+                <div class="step hidden" data-step="2">
+                    <h2>2. Rotina e Metas</h2>
+                    <div class="form-group">
+                        <label>Quanto quer lucrar LIVRE por mês?</label>
+                        <input type="number" id="targetIncome" placeholder="R$ 3000,00">
+                    </div>
+                    <div class="form-group">
+                        <label>Quantos dias trabalha por semana?</label>
+                        <input type="number" id="workDaysWeek" placeholder="Ex: 6">
+                        <small>Média de 4.3 semanas/mês</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantas horas trabalha por dia?</label>
+                        <input type="number" id="workHoursDay" placeholder="Ex: 10">
+                    </div>
+                    <div class="form-group">
+                        <label>KM Médio por Dia (Estimativa)</label>
+                        <input type="number" id="avgKmDay" placeholder="Ex: 100">
+                        <small>Importante para calcular desgaste.</small>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-back" onclick="prevStep(1)">Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep(3)">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Consumo -->
+                <div class="step hidden" data-step="3">
+                    <h2>3. Combustível</h2>
+                    <div class="form-group">
+                        <label>Preço da Gasolina (Litro)</label>
+                        <input type="number" id="gasPrice" step="0.01" placeholder="R$ 5,50">
+                    </div>
+                    <div class="form-group">
+                        <label>Consumo (KM por Litro)</label>
+                        <input type="number" id="gasConsumption" placeholder="Ex: 35">
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn-back" onclick="prevStep(2)">Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep(4)">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Manutenção -->
+                <div class="step hidden" data-step="4">
+                    <h2>4. Manutenção</h2>
+                    <p class="subtitle">Quanto custa e quanto dura cada item?</p>
+
+                    <div class="subtitle-columns">
+                        <span>Preço (R$)</span>
+                        <span>Durabilidade (KM)</span>
+                    </div>
+
+                    <div class="maintenance-item">
+                        <h3>Óleo</h3>
+                        <div class="row">
+                            <input type="number" id="oilPrice" placeholder="R$ Valor">
+                            <input type="number" id="oilKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Pneu Dianteiro</h3>
+                        <div class="row">
+                            <input type="number" id="tireFrontPrice" placeholder="R$ Valor">
+                            <input type="number" id="tireFrontKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Pneu Traseiro</h3>
+                        <div class="row">
+                            <input type="number" id="tireRearPrice" placeholder="R$ Valor">
+                            <input type="number" id="tireRearKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Relação</h3>
+                        <div class="row">
+                            <input type="number" id="relationPrice" placeholder="R$ Valor">
+                            <input type="number" id="relationKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Freio Dianteiro</h3>
+                        <div class="row">
+                            <input type="number" id="brakeFrontPrice" placeholder="R$ Valor">
+                            <input type="number" id="brakeFrontKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Freio Traseiro</h3>
+                        <div class="row">
+                            <input type="number" id="brakeRearPrice" placeholder="R$ Valor">
+                            <input type="number" id="brakeRearKm" placeholder="KM (Dura)">
+                        </div>
+                    </div>
+                    <div class="maintenance-item">
+                        <h3>Imprevistos (Reserva)</h3>
+                        <p class="help-text">Valor mensal para guardar (multas, cabos, bateria, etc)</p>
+                        <div class="row single-input">
+                            <input type="number" id="unexpectedMonthly" placeholder="R$ Valor por Mês">
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="btn-back" onclick="prevStep(3)">Voltar</button>
+                        <button type="button" class="btn-next" onclick="nextStep(5)">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Custos Pessoais -->
+                <div class="step hidden" data-step="5">
+                    <h2>5. Custos Pessoais</h2>
+                    <div class="form-group">
+                        <label>Alimentação Diária (Rua)</label>
+                        <input type="number" id="foodCost" placeholder="R$ 20,00">
+                    </div>
+                    <div class="form-group">
+                        <label>Internet/Celular (Mensal)</label>
+                        <input type="number" id="dataPlanCost" placeholder="R$ 50,00">
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="btn-back" onclick="prevStep(4)">Voltar</button>
+                        <button type="button" class="btn-finish" onclick="finishSetup()">Finalizar e Calcular</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="screen hidden">
+            <header class="dash-header">
+                <h2>Seus Resultados</h2>
+                <button onclick="editConfig()" class="btn-icon">⚙️</button>
+            </header>
+
+            <div class="kpi-card main-kpi">
+                <span class="label">Custo Real por KM</span>
+                <span class="value" id="dispCostKm">R$ 0,00</span>
+                <small>Para cobrir tudo, incl. manutenção.</small>
+            </div>
+
+            <div class="targets-grid">
+                <!-- Daily -->
+                <div class="kpi-card target">
+                    <span class="label">Meta Diária (Bruto)</span>
+                    <span class="value success" id="dispDailyTarget">R$ 000</span>
+                </div>
+
+                <!-- Weekly -->
+                <div class="kpi-card target">
+                    <span class="label">Meta Semanal (Bruta)</span>
+                    <span class="value" id="dispWeeklyGross">R$ 0000</span>
+                </div>
+                <div class="kpi-card target">
+                    <span class="label">Sobra Semanal (Líquido)</span>
+                    <span class="value success" id="dispWeeklyNet">R$ 0000</span>
+                    <small>Livre no bolso</small>
+                </div>
+                <div class="kpi-card target">
+                    <span class="label">Guardar por Semana</span>
+                    <span class="value warning" id="dispWeeklySave">R$ 0000</span>
+                    <small>Manutenções</small>
+                </div>
+
+                <!-- Monthly -->
+                <div class="kpi-card target span-2">
+                    <span class="label">Meta Mensal (Bruta)</span>
+                    <span class="value" id="dispMonthlyGross">R$ 0000</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="costChart"></canvas>
+            </div>
+
+            <div class="simulator-card">
+                <h3>Simular Corrida</h3>
+                <div class="sim-input">
+                    <input type="number" id="simDistance" placeholder="Distância (KM)" oninput="simulateRun()">
+                    <span>KM</span>
+                </div>
+                <div class="sim-results hidden" id="simResults">
+                    <div class="sim-row cost">
+                        <span>Custo da Corrida:</span>
+                        <strong id="simCost">R$ 0,00</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
